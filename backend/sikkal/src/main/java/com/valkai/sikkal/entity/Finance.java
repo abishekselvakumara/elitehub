@@ -1,6 +1,12 @@
 package com.valkai.sikkal.entity;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "finance")
@@ -15,6 +21,11 @@ public class Finance {
     private String type;      // income / expense
     private String category;
     private String date;
+
+    // 🔥 LINK FINANCE TO USER
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
 
     public Finance() {}
 
@@ -32,6 +43,7 @@ public class Finance {
     public String getType() { return type; }
     public String getCategory() { return category; }
     public String getDate() { return date; }
+    public User getUser() { return user; }
 
     public void setId(Long id) { this.id = id; }
     public void setDescription(String description) { this.description = description; }
@@ -39,4 +51,5 @@ public class Finance {
     public void setType(String type) { this.type = type; }
     public void setCategory(String category) { this.category = category; }
     public void setDate(String date) { this.date = date; }
+    public void setUser(User user) { this.user = user; }
 }

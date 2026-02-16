@@ -163,10 +163,10 @@ const Home = () => {
               <h1 className="text-2xl font-semibold text-[#EDEDED]">Dashboard</h1>
               <p className="text-sm text-[#6A6A6A] mt-0.5">Track your productivity at a glance</p>
             </div>
-            <button className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm">
-              <PlusCircle className="h-4 w-4" />
-              <span>Quick Add</span>
-            </button>
+            {/* <button className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm">
+              <PlusCircle className="h-4 w-4" /> */}
+              {/* <span>Quick Add</span> */}
+            {/* </button> */}
           </div>
 
           {/* Stats Grid */}

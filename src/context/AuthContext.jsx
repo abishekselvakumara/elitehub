@@ -1,5 +1,7 @@
 import { createContext, useState, useContext, useEffect } from 'react';
-import React from 'react'
+import api from '../services/api';
+import React from 'react';
+
 const AuthContext = createContext();
 
 export const useAuth = () => {
@@ -7,11 +9,12 @@ export const useAuth = () => {
 };
 
 export const AuthProvider = ({ children }) => {
+
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  // Load user from localStorage when app starts
   useEffect(() => {
-    // Check for stored user data
     const storedUser = localStorage.getItem('user');
     if (storedUser) {
       setUser(JSON.parse(storedUser));
@@ -20,15 +23,35 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = async (email, password) => {
-    // Mock login - replace with actual API call
-    const mockUser = { id: 1, email, name: 'User' };
-    setUser(mockUser);
-    localStorage.setItem('user', JSON.stringify(mockUser));
-    return mockUser;
+    const response = await api.post('/auth/login', {
+      email,
+      password
+    });
+
+    console.log("Login response:", response.data); // DEBUG
+
+    // Expecting: { token: "...", username: "Abishek" }
+    const { token, username } = response.data;
+
+    if (!token || !username) {
+      throw new Error("Invalid login response from server");
+    }
+
+    // Store token
+    localStorage.setItem('token', token);
+
+    // Store user object
+    const userData = { email, username };
+    localStorage.setItem('user', JSON.stringify(userData));
+
+    setUser(userData);
+
+    return userData;
   };
 
   const logout = () => {
     setUser(null);
+    localStorage.removeItem('token');
     localStorage.removeItem('user');
   };
 

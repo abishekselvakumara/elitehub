@@ -6,8 +6,12 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import com.valkai.sikkal.entity.Task;
+import com.valkai.sikkal.entity.User;
 
 @Repository
 public interface TaskRepository extends JpaRepository<Task, Long> {
-    List<Task> findByDate(String date);
+
+    List<Task> findByUser(User user);
+
+    List<Task> findByUserAndDate(User user, String date);
 }
